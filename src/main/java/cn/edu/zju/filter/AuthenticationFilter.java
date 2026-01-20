@@ -1,6 +1,7 @@
 package cn.edu.zju.filter;
 
 import javax.servlet.*;
+import javax.servlet.http.*;
 import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
@@ -13,6 +14,10 @@ public class AuthenticationFilter implements Filter {
     public static final String USERNAME = "username";
 
     @Override
+    public void init(FilterConfig filterConfig) throws ServletException {
+    }
+
+    @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletRequest httpServletRequest = (HttpServletRequest) request;
         HttpSession session = httpServletRequest.getSession();
@@ -23,11 +28,15 @@ public class AuthenticationFilter implements Filter {
                 chain.doFilter(request, response);
             } else {
                 response.setContentType("text/html");
-                response.getWriter().write("You are not allowed to view dosing guideline, please <a href='signin'>sign in</a> first.");
+                response.getWriter().write("You are not allowed to view dosing guideline, please <a href=' '>sign in</a > first.");
             }
         } else {
             response.setContentType("text/html");
-            response.getWriter().write("You are not allowed to view dosing guideline, please <a href='signin'>sign in</a> first.");
+            response.getWriter().write("You are not allowed to view dosing guideline, please <a href='signin'>sign in</a > first.");
         }
+    }
+
+    @Override
+    public void destroy() {
     }
 }
